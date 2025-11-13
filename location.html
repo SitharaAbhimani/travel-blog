@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Travel Blog — Location</title>
+    <style>
+        :root{--accent:#0b74de;--muted:#6b7280;--maxw:1000px}
+        *{box-sizing:border-box}
+        body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.5;margin:0;color:#111}
+        .container{max-width:var(--maxw);margin:24px auto;padding:16px}
+        header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+        header h1{font-size:1.25rem;margin:0}
+        .hero{display:grid;grid-template-columns:1fr;gap:12px}
+        .hero .cover{position:relative;height:220px;background:#eee;border-radius:8px;overflow:hidden}
+        .cover img{width:100%;height:100%;object-fit:cover;display:block}
+        .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:12px;flex-wrap:wrap}
+        .meta .rating{color:var(--accent);font-weight:600}
+        .grid{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:16px}
+        .card{background:#fff;border-radius:8px;padding:12px;box-shadow:0 1px 0 rgba(0,0,0,0.05)}
+        .map{height:320px;border-radius:6px;overflow:hidden;border:1px solid #e6e6e6}
+        .gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+        .gallery button{border:0;padding:0;background:none;border-radius:6px;overflow:hidden;cursor:pointer}
+        .gallery img{display:block;width:120px;height:80px;object-fit:cover}
+        .itinerary{padding-left:0;margin-top:8px}
+        .itinerary li{margin:8px 0;padding-left:12px;list-style:decimal}
+        footer{margin-top:20px;text-align:center;color:var(--muted);font-size:0.9rem}
+        .btn{display:inline-block;padding:8px 12px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer}
+        /* Lightbox */
+        .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60}
+        .lightbox img{max-width:90%;max-height:90%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+        .close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,0.12);color:#fff;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+        @media (max-width:880px){.grid{grid-template-columns:1fr}.meta{flex-direction:column;align-items:flex-start}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M12 2l3 6 6 1-4.5 4 1.1 6L12 17l-5.6 3 1.1-6L3 9l6-1 3-6z" fill="var(--accent)"/>
+            </svg>
+            <h1>Hidden Cove — Travel Location</h1>
+        </header>
+
+        <section class="hero card" aria-labelledby="overview-heading">
+            <div class="cover" role="img" aria-label="Seaside cliffs at golden hour">
+                <img src="https://picsum.photos/1200/600?random=101" alt="Seaside cliffs at golden hour">
+            </div>
+            <div class="meta">
+                <div>
+                    <strong id="overview-heading">A peaceful seaside escape</strong>
+                    <div style="color:var(--muted);margin-top:6px">Coastal town · Best visited Apr–Oct · Family friendly</div>
+                </div>
+                <div style="text-align:right">
+                    <div class="rating">4.7 ★</div>
+                    <div style="color:var(--muted);font-size:0.9rem">1,232 reviews</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid">
+            <main>
+                <section class="card" aria-labelledby="about-heading">
+                    <h2 id="about-heading" style="margin:0 0 8px 0">About the location</h2>
+                    <p style="color:var(--muted);margin:0 0 12px 0">
+                        Hidden Cove is a quiet seaside locale known for its dramatic cliffs, tide pools and long golden beaches.
+                        Ideal for short hikes, sunrise photography and seaside picnics. Small cafés and local markets are within walking distance.
+                    </p>
+
+                    <h3 style="margin:8px 0">Top things to do</h3>
+                    <ul class="itinerary">
+                        <li>Sunrise walk along the cliff trail</li>
+                        <li>Explore tide pools at low tide</li>
+                        <li>Kayak around the headland</li>
+                        <li>Visit the weekend farmers market</li>
+                    </ul>
+
+                    <h3 style="margin:8px 0">Photo gallery</h3>
+                    <div class="gallery" id="gallery">
+                        <button data-src="https://picsum.photos/1200/800?random=201" aria-label="Open image 1"><img src="https://picsum.photos/300/200?random=201" alt=""></button>
+                        <button data-src="https://picsum.photos/1200/800?random=202" aria-label="Open image 2"><img src="https://picsum.photos/300/200?random=202" alt=""></button>
+                        <button data-src="https://picsum.photos/1200/800?random=203" aria-label="Open image 3"><img src="https://picsum.photos/300/200?random=203" alt=""></button>
+                        <button data-src="https://picsum.photos/1200/800?random=204" aria-label="Open image 4"><img src="https://picsum.photos/300/200?random=204" alt=""></button>
+                    </div>
+                </section>
+
+                <section class="card" style="margin-top:12px" aria-labelledby="tips-heading">
+                    <h3 id="tips-heading" style="margin:0 0 8px 0">Local tips</h3>
+                    <p style="color:var(--muted);margin:0">Bring water and sun protection for the cliff trail. Check tide times before exploring tide pools. Public parking fills early on weekends.</p>
+                </section>
+            </main>
+
+            <aside>
+                <div class="card" aria-labelledby="map-heading" data-lat="36.778259" data-lon="-119.417931">
+                    <h3 id="map-heading" style="margin:0 0 8px 0">Map</h3>
+                    <div class="map" id="mapContainer" aria-hidden="false">
+                        <iframe
+                            id="mapFrame"
+                            title="Location map"
+                            src=""
+                            style="width:100%;height:100%;border:0"
+                            loading="lazy"
+                        ></iframe>
+                    </div>
+
+                    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="btn" id="directions">Get directions</button>
+                        <button class="btn" id="share" style="background:#111">Share</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:12px">
+                    <h4 style="margin:0 0 8px 0">Quick facts</h4>
+                    <dl style="display:grid;grid-template-columns:auto 1fr;gap:6px;color:var(--muted);margin:0">
+                        <dt>Best time</dt><dd>Apr–Oct</dd>
+                        <dt>Nearest town</dt><dd>Harborview (12 km)</dd>
+                        <dt>Facilities</dt><dd>Parking • Cafés • Public restrooms</dd>
+                    </dl>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <small>© Travel Blog · Photos: placeholders</small>
+        </footer>
+    </div>
+
+    <!-- Lightbox and small interactive behavior -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <button class="close" id="lbClose" aria-label="Close image">✕</button>
+        <img id="lbImg" alt="">
+    </div>
+
+    <script>
+        // Initialize map iframe using data attributes (change lat/lon as needed)
+        (function () {
+            const container = document.querySelector('[data-lat][data-lon]');
+            const lat = parseFloat(container.dataset.lat) || 0;
+            const lon = parseFloat(container.dataset.lon) || 0;
+            const mapFrame = document.getElementById('mapFrame');
+            // OpenStreetMap embed (no API key)
+            const zoom = 13;
+            const bboxSize = 0.03;
+            const left = lon - bboxSize; const right = lon + bboxSize;
+            const top = lat + bboxSize; const bottom = lat - bboxSize;
+            const src = 'https://www.openstreetmap.org/export/embed.html?bbox=' +
+                [left, bottom, right, top].join(',') +
+                '&layer=mapnik&marker=' + lat + ',' + lon;
+            mapFrame.src = src;
+
+            document.getElementById('directions').addEventListener('click', function () {
+                const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+                window.open(url, '_blank');
+            });
+        })();
+
+        // Simple lightbox for gallery
+        (function () {
+            const gallery = document.getElementById('gallery');
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lbImg');
+            const lbClose = document.getElementById('lbClose');
+
+            gallery.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                const src = btn.dataset.src;
+                lbImg.src = src;
+                lightbox.style.display = 'flex';
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+
+            function closeLB() {
+                lightbox.style.display = 'none';
+                lightbox.setAttribute('aria-hidden', 'true');
+                lbImg.src = '';
+            }
+
+            lbClose.addEventListener('click', closeLB);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLB();
+            });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLB(); });
+        })();
+
+        // Native share fallback
+        document.getElementById('share').addEventListener('click', async () => {
+            const title = document.title;
+            const url = location.href;
+            if (navigator.share) {
+                try { await navigator.share({ title, url }); } catch (e) { /* user cancelled */ }
+            } else {
+                await navigator.clipboard.writeText(url);
+                alert('Link copied to clipboard');
+            }
+        });
+    </script>
+</body>
+</html></section></div>
